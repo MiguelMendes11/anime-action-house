@@ -1,0 +1,67 @@
+{
+  "name": "AnimeActionHouse",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": {
+        "$path": "src/shared",
+        "$ignoreUnknownInstances": true
+      }
+    },
+    "ServerScriptService": {
+      "Server": {
+        "$path": "src/server",
+        "$ignoreUnknownInstances": true
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": {
+            "$path": "src/client",
+            "$ignoreUnknownInstances": true
+        }
+      }
+    },
+    "Workspace": {
+      "$ignoreUnknownInstances": true,
+      "Map": {
+        "$path": "src/map",
+        "$ignoreUnknownInstances": true
+      },
+      "Terrain": {
+        "$className": "Terrain",
+        "$ignoreUnknownInstances": true,
+        "AAH_Clouds": {
+          "$className": "Clouds",
+          "$properties": {
+            "Cover": 0.32,
+            "Density": 0.4,
+            "Color": [0.82, 0.88, 1]
+          }
+        }
+      }
+    },
+    "Lighting": {
+      "$ignoreUnknownInstances": true,
+      "$properties": {
+        "Ambient": [0.42, 0.4, 0.56],
+        "OutdoorAmbient": [0.52, 0.58, 0.78],
+        "Brightness": 2,
+        "ClockTime": 14.2,
+        "EnvironmentDiffuseScale": 0.45,
+        "EnvironmentSpecularScale": 0.35
+      },
+      "AAH_Atmosphere": {
+        "$className": "Atmosphere",
+        "$properties": {
+          "Density": 0.28,
+          "Offset": 0.1,
+          "Color": [0.72, 0.82, 1],
+          "Decay": [0.48, 0.42, 0.65],
+          "Glare": 0.08,
+          "Haze": 1.15
+        }
+      }
+    }
+  }
+}
