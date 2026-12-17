@@ -1,0 +1,4 @@
+*.rbxl binary
+*.rbxm binary
+*.obj text eol=lf
+*.mtl text eol=lf

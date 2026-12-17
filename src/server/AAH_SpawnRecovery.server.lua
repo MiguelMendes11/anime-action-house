@@ -4,7 +4,7 @@ local Workspace = game:GetService("Workspace")
 
 local spawnLocation = Workspace
 	:WaitForChild("Map")
-	:WaitForChild("AAH_FantasyFloatingHub")
+	:WaitForChild("AnimeActionHouseHub")
 	:WaitForChild("AAH_Folder_IslandAndPlaza")
 	:WaitForChild("AAH_FallProtection")
 	:WaitForChild("AAH_IntegratedSpawn")

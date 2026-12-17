@@ -1,0 +1,11 @@
+*.rbxl.lock
+*.rbxlx.lock
+*.tmp.*
+/build/
+/temp/
+/backups/*
+!/backups/originais/
+!/backups/E02.1-portable.rbxl
+/*.rbxl
+/*.rbxlx
+!/AnimeActionHouse.rbxlx

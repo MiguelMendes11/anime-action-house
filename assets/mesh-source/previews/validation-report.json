@@ -1,0 +1,354 @@
+{
+  "assets": [
+    {
+      "name": "AAH_Island_GeologicalShell",
+      "vertices": 1190,
+      "triangles": 2288,
+      "bounds": [
+        100.2,
+        37.02,
+        98.01
+      ],
+      "boundaryEdges": 0,
+      "inconsistentEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "degenerateSamples": [],
+      "signedVolume": 110272.61,
+      "closedMeshOutward": true,
+      "closedComponents": 23,
+      "inwardClosedComponents": 0,
+      "componentWindingErrors": 0,
+      "minTriangleArea": 0.3554,
+      "aspectRatio": [
+        1,
+        0.37,
+        0.978
+      ]
+    },
+    {
+      "name": "AAH_CherryTree_Variant_1",
+      "vertices": 994,
+      "triangles": 1770,
+      "bounds": [
+        9.1,
+        15.6,
+        7.46
+      ],
+      "boundaryEdges": 186,
+      "inconsistentEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "degenerateSamples": [],
+      "signedVolume": 242.948,
+      "closedMeshOutward": false,
+      "closedComponents": 8,
+      "inwardClosedComponents": 0,
+      "componentWindingErrors": 0,
+      "minTriangleArea": 0.01984,
+      "aspectRatio": [
+        0.584,
+        1,
+        0.478
+      ]
+    },
+    {
+      "name": "AAH_CherryTree_Variant_2",
+      "vertices": 1166,
+      "triangles": 2106,
+      "bounds": [
+        10.23,
+        18,
+        8.89
+      ],
+      "boundaryEdges": 186,
+      "inconsistentEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "degenerateSamples": [],
+      "signedVolume": 434.182,
+      "closedMeshOutward": false,
+      "closedComponents": 10,
+      "inwardClosedComponents": 0,
+      "componentWindingErrors": 0,
+      "minTriangleArea": 0.01984,
+      "aspectRatio": [
+        0.568,
+        1,
+        0.494
+      ]
+    },
+    {
+      "name": "AAH_CherryTree_Variant_3",
+      "vertices": 994,
+      "triangles": 1770,
+      "bounds": [
+        8,
+        15.12,
+        7.07
+      ],
+      "boundaryEdges": 186,
+      "inconsistentEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "degenerateSamples": [],
+      "signedVolume": 178.814,
+      "closedMeshOutward": false,
+      "closedComponents": 8,
+      "inwardClosedComponents": 0,
+      "componentWindingErrors": 0,
+      "minTriangleArea": 0.01905,
+      "aspectRatio": [
+        0.529,
+        1,
+        0.468
+      ]
+    },
+    {
+      "name": "AAH_Pavilion_Summon",
+      "vertices": 986,
+      "triangles": 1476,
+      "bounds": [
+        10.98,
+        5.32,
+        9.04
+      ],
+      "boundaryEdges": 316,
+      "inconsistentEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "degenerateSamples": [],
+      "signedVolume": 271.505,
+      "closedMeshOutward": false,
+      "closedComponents": 12,
+      "inwardClosedComponents": 0,
+      "componentWindingErrors": 0,
+      "minTriangleArea": 0.001537,
+      "aspectRatio": [
+        1,
+        0.485,
+        0.823
+      ]
+    },
+    {
+      "name": "AAH_Pavilion_Shop",
+      "vertices": 986,
+      "triangles": 1476,
+      "bounds": [
+        9.83,
+        4.77,
+        8.09
+      ],
+      "boundaryEdges": 316,
+      "inconsistentEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "degenerateSamples": [],
+      "signedVolume": 194.805,
+      "closedMeshOutward": false,
+      "closedComponents": 12,
+      "inwardClosedComponents": 0,
+      "componentWindingErrors": 0,
+      "minTriangleArea": 0.001232,
+      "aspectRatio": [
+        1,
+        0.485,
+        0.823
+      ]
+    },
+    {
+      "name": "AAH_Pavilion_Quests",
+      "vertices": 986,
+      "triangles": 1476,
+      "bounds": [
+        9.52,
+        4.61,
+        7.83
+      ],
+      "boundaryEdges": 316,
+      "inconsistentEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "degenerateSamples": [],
+      "signedVolume": 176.747,
+      "closedMeshOutward": false,
+      "closedComponents": 12,
+      "inwardClosedComponents": 0,
+      "componentWindingErrors": 0,
+      "minTriangleArea": 0.001154,
+      "aspectRatio": [
+        1,
+        0.485,
+        0.823
+      ]
+    },
+    {
+      "name": "AAH_Pavilion_Rankings",
+      "vertices": 986,
+      "triangles": 1476,
+      "bounds": [
+        9.52,
+        4.61,
+        7.83
+      ],
+      "boundaryEdges": 316,
+      "inconsistentEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "degenerateSamples": [],
+      "signedVolume": 176.749,
+      "closedMeshOutward": false,
+      "closedComponents": 12,
+      "inwardClosedComponents": 0,
+      "componentWindingErrors": 0,
+      "minTriangleArea": 0.001154,
+      "aspectRatio": [
+        1,
+        0.485,
+        0.823
+      ]
+    },
+    {
+      "name": "AAH_PortalSanctuary_Violet",
+      "vertices": 869,
+      "triangles": 1518,
+      "bounds": [
+        13.21,
+        9.69,
+        5.61
+      ],
+      "boundaryEdges": 176,
+      "inconsistentEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "degenerateSamples": [],
+      "signedVolume": 61.409,
+      "closedMeshOutward": false,
+      "closedComponents": 11,
+      "inwardClosedComponents": 0,
+      "componentWindingErrors": 0,
+      "minTriangleArea": 0.005755,
+      "aspectRatio": [
+        1,
+        0.734,
+        0.425
+      ]
+    },
+    {
+      "name": "AAH_PortalSanctuary_Gilded",
+      "vertices": 869,
+      "triangles": 1518,
+      "bounds": [
+        13.19,
+        9.69,
+        5.63
+      ],
+      "boundaryEdges": 176,
+      "inconsistentEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "degenerateSamples": [],
+      "signedVolume": 61.42,
+      "closedMeshOutward": false,
+      "closedComponents": 11,
+      "inwardClosedComponents": 0,
+      "componentWindingErrors": 0,
+      "minTriangleArea": 0.0057,
+      "aspectRatio": [
+        1,
+        0.735,
+        0.427
+      ]
+    },
+    {
+      "name": "AAH_PortalSanctuary_Azure",
+      "vertices": 869,
+      "triangles": 1518,
+      "bounds": [
+        13.26,
+        9.69,
+        5.6
+      ],
+      "boundaryEdges": 176,
+      "inconsistentEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "degenerateSamples": [],
+      "signedVolume": 61.421,
+      "closedMeshOutward": false,
+      "closedComponents": 11,
+      "inwardClosedComponents": 0,
+      "componentWindingErrors": 0,
+      "minTriangleArea": 0.005573,
+      "aspectRatio": [
+        1,
+        0.731,
+        0.423
+      ]
+    },
+    {
+      "name": "AAH_CrystalFountain",
+      "vertices": 761,
+      "triangles": 1432,
+      "bounds": [
+        12.23,
+        7.4,
+        12.21
+      ],
+      "boundaryEdges": 30,
+      "inconsistentEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "degenerateSamples": [],
+      "signedVolume": 92.91,
+      "closedMeshOutward": false,
+      "closedComponents": 15,
+      "inwardClosedComponents": 0,
+      "componentWindingErrors": 0,
+      "minTriangleArea": 0.009504,
+      "aspectRatio": [
+        1,
+        0.605,
+        0.998
+      ]
+    },
+    {
+      "name": "AAH_SkyfallWaterfall",
+      "vertices": 373,
+      "triangles": 522,
+      "bounds": [
+        6.65,
+        14.98,
+        5.88
+      ],
+      "boundaryEdges": 120,
+      "inconsistentEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "degenerateSamples": [],
+      "signedVolume": 1.263,
+      "closedMeshOutward": false,
+      "closedComponents": 11,
+      "inwardClosedComponents": 0,
+      "componentWindingErrors": 0,
+      "minTriangleArea": 0.008918,
+      "aspectRatio": [
+        0.444,
+        1,
+        0.392
+      ]
+    }
+  ],
+  "totals": {
+    "assets": 13,
+    "vertices": 12029,
+    "triangles": 20346,
+    "degenerateFaces": 0,
+    "inconsistentEdges": 0,
+    "nonManifoldEdges": 0,
+    "closedComponents": 156,
+    "inwardClosedComponents": 0,
+    "componentWindingErrors": 0
+  },
+  "failures": []
+}

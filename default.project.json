@@ -3,6 +3,11 @@
   "tree": {
     "$className": "DataModel",
     "ReplicatedStorage": {
+      "$ignoreUnknownInstances": true,
+      "E021Geometry": {
+        "$path": "tools/restore_meshes.luau",
+        "$ignoreUnknownInstances": true
+      },
       "Shared": {
         "$path": "src/shared",
         "$ignoreUnknownInstances": true
@@ -16,6 +21,10 @@
     },
     "StarterPlayer": {
       "StarterPlayerScripts": {
+        "$ignoreUnknownInstances": true,
+        "E021Client": {
+          "$path": "src/portable/E021Client.client.luau"
+        },
         "Client": {
             "$path": "src/client",
             "$ignoreUnknownInstances": true
@@ -24,10 +33,6 @@
     },
     "Workspace": {
       "$ignoreUnknownInstances": true,
-      "Map": {
-        "$path": "src/map",
-        "$ignoreUnknownInstances": true
-      },
       "Terrain": {
         "$className": "Terrain",
         "$ignoreUnknownInstances": true,
@@ -47,20 +52,32 @@
         "Ambient": [0.42, 0.4, 0.56],
         "OutdoorAmbient": [0.52, 0.58, 0.78],
         "Brightness": 2,
-        "ClockTime": 14.2,
-        "EnvironmentDiffuseScale": 0.45,
-        "EnvironmentSpecularScale": 0.35
+        "ClockTime": 17.1,
+        "EnvironmentDiffuseScale": 0.5,
+        "EnvironmentSpecularScale": 0.3
       },
       "AAH_Atmosphere": {
         "$className": "Atmosphere",
         "$properties": {
-          "Density": 0.28,
-          "Offset": 0.1,
-          "Color": [0.72, 0.82, 1],
-          "Decay": [0.48, 0.42, 0.65],
-          "Glare": 0.08,
-          "Haze": 1.15
+          "Density": 0.22,
+          "Offset": 0.12,
+          "Color": [0.82, 0.84, 0.96],
+          "Decay": [0.58, 0.48, 0.62],
+          "Glare": 0.06,
+          "Haze": 1.35
         }
+      },
+      "AAH_Bloom": {
+        "$className": "BloomEffect",
+        "$properties": { "Intensity": 0.18, "Size": 18, "Threshold": 1.25 }
+      },
+      "AAH_ColorGrade": {
+        "$className": "ColorCorrectionEffect",
+        "$properties": { "Brightness": -0.015, "Contrast": 0.07, "Saturation": -0.06, "TintColor": [1, 0.94, 0.84] }
+      },
+      "AAH_SunRays": {
+        "$className": "SunRaysEffect",
+        "$properties": { "Intensity": 0.035, "Spread": 0.72 }
       }
     }
   }

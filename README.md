@@ -1,53 +1,78 @@
 # Anime Action House
 
-Hub de anime para Roblox, desenvolvido com Roblox Studio, Luau e Rojo. A geometria do mapa é estática e aparece no modo de edição; um script de servidor cuida do spawn e da recuperação de quedas durante o Play.
+## Desenvolvimento diário
 
-## Requisitos
+Abra apenas `AnimeActionHouse.rbxlx` na raiz em **File → Open from File**. Use Play para testar e salve localmente. Esse arquivo é a cópia de trabalho. Não publique nem substitua o arquivo por uma build sem antes preservar as edições locais.
 
-- Roblox Studio e o plugin Rojo
-- [Rokit](https://github.com/rojo-rbx/rokit), que instala Rojo 7.8.0 conforme `rokit.toml`
-- Node.js 24 ou compatível apenas para regenerar o modelo estático
+Na branch `feat/hub`, conecte o Rojo com `rojo serve default.project.json` apenas à cópia local. Confira o diff antes de aceitar a sincronização. O mapa fica fora do escopo do sync. A iluminação é gerenciada pelo projeto Rojo.
+
+- `backups/originais/` guarda os dois arquivos originais.
+- `backups/E02.1-portable.rbxl` é a cópia independente de recuperação.
+- `backups/E02.1-backup.rbxl` é anterior à correção.
+- `build/` contém saídas de reprodução e prévias. Não salve o trabalho diário lá.
+- `temp/` contém os testes e as exportações intermediárias.
+
+Os arquivos recentes do Studio podem apontar para caminhos antigos. Use o caminho da raiz para retomar o desenvolvimento.
+
+Hub de anime para Roblox, desenvolvido com Roblox Studio, Luau e Rojo. A E02 mantém um mapa estático de aproximadamente 100 studs, praça de 35 studs e 763 BaseParts. O navio permanece preservado para a E03. A recuperação de quedas continua como pendência conhecida.
 
 ## Estrutura
 
 ```text
-src/
-  client/  -> StarterPlayer.StarterPlayerScripts.Client
-  map/     -> Workspace.Map (modelo estático .rbxmx)
-  server/  -> ServerScriptService.Server
-  shared/  -> ReplicatedStorage.Shared
-tools/
-  generate_map.mjs -> gera src/map/AnimeActionHouseHub.rbxmx
+src/                    Scripts e mapa histórico E02 fora da sincronização do cenário
+scene/                  Hub E02.1 e Baseplate exportados do Studio
+tools/generate_map.mjs  Gera o mapa estático E02 em RBXMX
+tools/generate_art_assets.mjs  Gera fontes originais OBJ/MTL para a E02.1
+tools/validate_render_meshes.mjs  Valida fontes e renderiza prévias técnicas offline
+assets/mesh-source/     Fontes 3D e instruções de importação manual no Studio
 ```
 
-O modelo estático contém a ilha, praça, portais, decoração, navio e ilhas de fundo. O `SpawnLocation` neutro fica no gramado ao lado da praça. O script de servidor define esse local como spawn dos jogadores. A recuperação de quedas ainda não funciona corretamente e permanece como pendência para uma etapa futura. O projeto configura Atmosphere e Clouds com nomes exclusivos e preserva instâncias desconhecidas nos serviços e caminhos mapeados.
+## E02.1 — pipeline de malhas
 
-## E02 — Expansão visual
-
-A ilha principal tem aproximadamente 100 studs de diâmetro e a praça, 35 studs. A construção usa geometria estática sincronizável pelo Rojo; o gerador cria 763 BaseParts, incluindo caminhos, pavilhões reservados para Summon, loja, missões e rankings, além do cenário externo. O navio voador foi mantido sem remodelagem nesta etapa.
-
-## Visualizar no Roblox Studio
-
-1. Mantenha uma cópia de segurança dos seus places e abra `Anime Action House.rbxl` no Studio.
-2. Na raiz do projeto, execute `rojo serve default.project.json` se o servidor Rojo ainda não estiver ativo.
-3. Conecte o plugin Rojo ao servidor local. O conteúdo aparecerá em `Workspace.Map`; a Baseplate original fica fora desse diretório e não é removida pela configuração.
-4. Após validar o mapa, se quiser removê-la, localize `Baseplate` em `Workspace` no Explorer, selecione-a e exclua manualmente.
-
-Se o place aberto ainda tiver o spawn padrão `Workspace.SpawnLocation` no nível da Baseplate, você pode desativá-lo ou excluí-lo pelo Explorer. Mantenha `Workspace.Map.AAH_FantasyFloatingHub.AAH_Folder_IslandAndPlaza.AAH_FallProtection.AAH_IntegratedSpawn`; o script do servidor usa esse objeto.
-
-Para visualizar uma build isolada, sem alterar o place aberto, execute:
+O gerador cria 13 fontes 3D: uma ilha facetada afunilada, três variações de cerejeira, quatro pavilhões, três santuários de portal, uma fonte e uma cachoeira em fitas. Os modelos são OBJ/MTL triangulados, criados sem Blender nem assets externos. O manifesto registra os limites dimensionais e a contagem de geometria. Gere-os com:
 
 ```powershell
-rojo build default.project.json --output AnimeActionHouse-preview.rbxlx
+node tools/generate_art_assets.mjs
 ```
 
-Abra o arquivo de preview no Studio. Ele contém a árvore do projeto Rojo e não substitui os arquivos `.rbxl` existentes.
+A cópia E02.1-portable.rbxl contém os OBJ/MTL em módulos de dados em ReplicatedStorage.E021Geometry. O cliente reconstrói 16 instâncias a partir de 13 fontes, com cores difusas Kd por face. As colisões permanecem no servidor. O carregamento por script requer permissão para EditableMesh na experiência original. Os arquivos locais funcionam em Play. A portable permanece como backup. A build atual e a versão 15 usam scene/mesh-ids.json. Veja [o relatório](E02.1-relatorio.md).
 
-## Regenerar e validar
+Valide OBJ/MTL e gere capturas técnicas de múltiplos ângulos com:
 
 ```powershell
-node tools/generate_map.mjs
-rojo build default.project.json --output AnimeActionHouse-preview.rbxlx
+node tools/validate_render_meshes.mjs
 ```
 
-O mapa ainda é uma primeira versão estática: o navio não tem sistemas de exploração ou teletransporte, e o limite de oito jogadores deve ser definido nas configurações do place no Roblox Studio.
+As capturas e `validation-report.json` ficam em `assets/mesh-source/previews`. O renderizador local é uma inspeção geométrica offline, não uma captura nem uma aprovação do Roblox Studio.
+
+## Atmosfera
+
+`default.project.json` configura horário de fim de tarde, Atmosphere, Clouds no Terrain, Bloom, ColorCorrection e SunRays com intensidades moderadas. Essas propriedades aparecem em uma build Rojo; a avaliação visual precisa ser feita no Studio.
+
+## Reprodução da E02.1
+
+Para reproduzir a etapa anterior separadamente, use Node e Rojo 7.8.0 disponíveis no PATH.
+
+```powershell
+node tools/build_e021.mjs
+```
+
+O resultado fica em build/E02.1.rbxlx. O gerador inclui scene/AnimeActionHouseHub.rbxm, scene/Baseplate.rbxm e os 13 pares OBJ/MTL. A build falha se o projeto de sincronização voltar a referenciar src/map. O arquivo original do Studio contém as configurações do place. A build aplica as configurações de iluminação do projeto Rojo.
+
+Na build atual, o Studio carrega as malhas por ID. O procedimento a seguir vale apenas para a portable antiga. No modo Edit, enquanto as malhas ainda não tiverem IDs de asset, execute uma vez por abertura na Command Bar do Studio:
+
+```lua
+require(game.ReplicatedStorage.E021Geometry)(workspace.Map.AnimeActionHouseHub.E02_1)
+```
+
+O Studio descarta as referências temporárias ao gravar em disco. Os dados de reconstrução ficam armazenados nos módulos junto com o place. Não use o backup anterior à correção para distribuição.
+
+## Sincronização
+
+Use rojo serve default.project.json com a cópia completa já aberta. O projeto padrão sincroniza os scripts e configurações de ambiente e preserva Workspace.Map, a Baseplate e os módulos de dados do place. Ele não gera um mapa sozinho. Ao mudar OBJ/MTL, atualize os assets e confira os IDs antes de gerar nova build. O gerador antigo tools/generate_map.mjs e o importador inicial tools/pack_hub.mjs são históricos.
+
+## Teste multiplayer
+
+Execute tools/audit_multiplayer.luau via MCP em Edit numa cópia de teste isolada. O teste lança dois clientes e compara a contagem de instâncias, vértices, cores, triângulos e a assinatura de posicionamento e geometria. O teste cobre a reconstrução por EditableMesh. Para a build atual, execute tools/audit_mesh_ids.luau em Edit em uma cópia isolada. Confira 16 instâncias, 13 carregamentos e nenhuma falha por cliente.
+
+A Baseplate, o navio e a estrutura de proteção de quedas foram preservados. A referência de spawn usa AnimeActionHouseHub. A recuperação de quedas continua pendente de validação específica.
