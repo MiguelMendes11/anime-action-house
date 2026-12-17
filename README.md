@@ -1,6 +1,6 @@
 # Anime Action House
 
-Hub de anime para Roblox, desenvolvido com Roblox Studio, Luau e Rojo. O mapa foi montado como geometria estática para aparecer no modo de edição; não depende de scripts executados durante o Play.
+Hub de anime para Roblox, desenvolvido com Roblox Studio, Luau e Rojo. A geometria do mapa é estática e aparece no modo de edição; um script de servidor cuida do spawn e da recuperação de quedas durante o Play.
 
 ## Requisitos
 
@@ -20,7 +20,7 @@ tools/
   generate_map.mjs -> gera src/map/AnimeActionHouseHub.rbxmx
 ```
 
-O modelo estático contém a ilha, praça, portais, decoração, navio e ilhas de fundo. O projeto configura Atmosphere e Clouds com nomes exclusivos e preserva instâncias desconhecidas nos serviços e caminhos mapeados.
+O modelo estático contém a ilha, praça, portais, decoração, navio e ilhas de fundo. O `SpawnLocation` neutro fica no gramado ao lado da praça. Um script de servidor define esse local como spawn de cada jogador e move de volta personagens que caírem abaixo da ilha. O projeto configura Atmosphere e Clouds com nomes exclusivos e preserva instâncias desconhecidas nos serviços e caminhos mapeados.
 
 ## Visualizar no Roblox Studio
 
@@ -28,6 +28,8 @@ O modelo estático contém a ilha, praça, portais, decoração, navio e ilhas d
 2. Na raiz do projeto, execute `rojo serve default.project.json` se o servidor Rojo ainda não estiver ativo.
 3. Conecte o plugin Rojo ao servidor local. O conteúdo aparecerá em `Workspace.Map`; a Baseplate original fica fora desse diretório e não é removida pela configuração.
 4. Após validar o mapa, se quiser removê-la, localize `Baseplate` em `Workspace` no Explorer, selecione-a e exclua manualmente.
+
+Se o place aberto ainda tiver o spawn padrão `Workspace.SpawnLocation` no nível da Baseplate, você pode desativá-lo ou excluí-lo pelo Explorer. Mantenha `Workspace.Map.AAH_FantasyFloatingHub.AAH_Folder_IslandAndPlaza.AAH_FallProtection.AAH_IntegratedSpawn`; o script do servidor usa esse objeto.
 
 Para visualizar uma build isolada, sem alterar o place aberto, execute:
 

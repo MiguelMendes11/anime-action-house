@@ -97,7 +97,7 @@ function part(name, position, size, color, options = {}) {
   ];
   if (options.shape !== undefined) props.push(token("Shape", options.shape));
   if (options.spawn) {
-    props.push(bool("Neutral", true), bool("AllowTeamChangeOnTouch", false), float("Duration", 0));
+    props.push(bool("Enabled", true), bool("Neutral", true), bool("AllowTeamChangeOnTouch", false), float("Duration", 0));
   }
   const children = options.children ?? [];
   partCount += 1;
@@ -378,8 +378,8 @@ model("AAH_FallProtection", (add) => {
     block(add, `AAH_InvisibleGuard_${String(i + 1).padStart(2, "0")}`, [x, 54, z], [8.4, 12, 0.35], [1, 1, 1], { yaw: tangentYaw, transparency: 1, collide: true, touch: false, query: false });
   }
   block(add, "AAH_InvisibleFallCatch", [35, 13, -12], [190, 2, 150], [1, 1, 1], { transparency: 1, collide: true, touch: false, query: false });
-  // Spawn pad sits flush with the plaza and is physically integrated into its runic pattern.
-  part("AAH_IntegratedSpawn", [0, 48.63, 8.6], [3.2, 0.28, 3.2], palette.gold, { spawn: true, material: 800 });
+  // Spawn pad sits flush with the grass beside the plaza, clear of the fountain, inlays and portal paths.
+  part("AAH_IntegratedSpawn", [15, 48.04, 0], [3.2, 0.28, 3.2], palette.gold, { spawn: true, material: 800 });
 });
 
 const folderXml = [...groups.entries()].map(([name, children]) =>
