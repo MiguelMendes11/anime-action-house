@@ -1,8 +1,10 @@
-# Anime Action House
+# Anime Auction House
+
+O arquivo principal contém a E02.1. A validação com jogadores externos permanece pendente. O projeto local fica em `D:\Projetos\Anime Auction House`. O [repositório](https://github.com/MiguelMendes11/anime-auction-house) mantém a branch `feat/hub`.
 
 ## Desenvolvimento diário
 
-Abra apenas `AnimeActionHouse.rbxlx` na raiz em **File → Open from File**. Use Play para testar e salve localmente. Esse arquivo é a cópia de trabalho. Não publique nem substitua o arquivo por uma build sem antes preservar as edições locais.
+Abra apenas `AnimeAuctionHouse.rbxlx` na raiz em **File → Open from File**. Use Play para testar e salve localmente. Esse arquivo é a cópia de trabalho. Não publique nem substitua o arquivo por uma build sem antes preservar as edições locais.
 
 Na branch `feat/hub`, conecte o Rojo com `rojo serve default.project.json` apenas à cópia local. Confira o diff antes de aceitar a sincronização. O mapa fica fora do escopo do sync. A iluminação é gerenciada pelo projeto Rojo.
 
@@ -57,12 +59,12 @@ Para reproduzir a etapa anterior separadamente, use Node e Rojo 7.8.0 disponíve
 node tools/build_e021.mjs
 ```
 
-O resultado fica em build/E02.1.rbxlx. O gerador inclui scene/AnimeActionHouseHub.rbxm, scene/Baseplate.rbxm e os 13 pares OBJ/MTL. A build falha se o projeto de sincronização voltar a referenciar src/map. O arquivo original do Studio contém as configurações do place. A build aplica as configurações de iluminação do projeto Rojo.
+O resultado fica em build/E02.1.rbxlx. O gerador inclui scene/AnimeAuctionHouseHub.rbxm, scene/Baseplate.rbxm e os 13 pares OBJ/MTL. A build falha se o projeto de sincronização voltar a referenciar src/map. O arquivo original do Studio contém as configurações do place. A build aplica as configurações de iluminação do projeto Rojo.
 
 Na build atual, o Studio carrega as malhas por ID. O procedimento a seguir vale apenas para a portable antiga. No modo Edit, enquanto as malhas ainda não tiverem IDs de asset, execute uma vez por abertura na Command Bar do Studio:
 
 ```lua
-require(game.ReplicatedStorage.E021Geometry)(workspace.Map.AnimeActionHouseHub.E02_1)
+require(game.ReplicatedStorage.E021Geometry)(workspace.Map:FindFirstChild("E02_1", true))
 ```
 
 O Studio descarta as referências temporárias ao gravar em disco. Os dados de reconstrução ficam armazenados nos módulos junto com o place. Não use o backup anterior à correção para distribuição.
@@ -75,4 +77,4 @@ Use rojo serve default.project.json com a cópia completa já aberta. O projeto 
 
 Execute tools/audit_multiplayer.luau via MCP em Edit numa cópia de teste isolada. O teste lança dois clientes e compara a contagem de instâncias, vértices, cores, triângulos e a assinatura de posicionamento e geometria. O teste cobre a reconstrução por EditableMesh. Para a build atual, execute tools/audit_mesh_ids.luau em Edit em uma cópia isolada. Confira 16 instâncias, 13 carregamentos e nenhuma falha por cliente.
 
-A Baseplate, o navio e a estrutura de proteção de quedas foram preservados. A referência de spawn usa AnimeActionHouseHub. A recuperação de quedas continua pendente de validação específica.
+A Baseplate, o navio e a estrutura de proteção de quedas foram preservados. A referência de spawn usa AnimeAuctionHouseHub. A recuperação de quedas continua pendente de validação específica.

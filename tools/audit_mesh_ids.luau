@@ -16,7 +16,7 @@ game.ReplicatedStorage.E021Audit.OnServerEvent:Connect(function(pl,data)
 end)
 ]==] s.Parent=game.ServerScriptService
 local client=Instance.new('LocalScript') client.Name='AuditClient' client.Source=[==[
-local folder=workspace:WaitForChild("Map"):WaitForChild("AnimeActionHouseHub"):WaitForChild("E02_1")
+local folder=workspace:WaitForChild("Map"):WaitForChild("AnimeAuctionHouseHub"):WaitForChild("E02_1")
 local cp=game:GetService("ContentProvider")
 local stop=os.clock()+22
 repeat task.wait(.2) until #folder:GetChildren()>=16 or os.clock()>stop

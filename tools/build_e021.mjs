@@ -13,7 +13,7 @@ assert.equal(Workspace.Map, undefined, 'Live sync must leave the approved map al
 assert(!JSON.stringify(project).includes('src/map'));
 Workspace.Map = {
   $className: 'Folder',
-  AnimeActionHouseHub: {$path: 'scene/AnimeActionHouseHub.rbxm'},
+  AnimeAuctionHouseHub: {$path: 'scene/AnimeAuctionHouseHub.rbxm'},
 };
 Workspace.Baseplate = {$path: 'scene/Baseplate.rbxm'};
 Workspace.$properties = {StreamingEnabled: true};
@@ -60,7 +60,7 @@ try {
   assert.equal(xml.match(/<Content name="MeshContent"><uri>rbxassetid:\/\/\d+<\/uri>/g)?.length, 16);
   fs.writeFileSync(output, xml);
   assert.equal(xml.match(/<Item class="MeshPart"/g)?.length, 16);
-  assert.equal(xml.match(/<string name="Name">AnimeActionHouseHub<\/string>/g)?.length, 1);
+  assert.equal(xml.match(/<string name="Name">AnimeAuctionHouseHub<\/string>/g)?.length, 1);
   for (const name of ['E02_1','Baseplate','AAH_FloatingSkyship','AAH_IntegratedSpawn','E021Client','E021Geometry']) {
     assert(xml.includes('name="Name">' + name + '</string>'), name);
   }

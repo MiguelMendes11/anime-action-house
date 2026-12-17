@@ -1,4 +1,4 @@
-local h=workspace.Map.AnimeActionHouseHub
+local h=workspace.Map.AnimeAuctionHouseHub
 assert(not h:FindFirstChild("E02_1"))
 local center=h:FindFirstChild("AAH_Island_GreenCrown",true).Position-Vector3.new(0,47.15,0)
 local a=game:GetService("AssetService")
