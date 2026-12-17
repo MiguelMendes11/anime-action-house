@@ -20,7 +20,11 @@ tools/
   generate_map.mjs -> gera src/map/AnimeActionHouseHub.rbxmx
 ```
 
-O modelo estático contém a ilha, praça, portais, decoração, navio e ilhas de fundo. O `SpawnLocation` neutro fica no gramado ao lado da praça. Um script de servidor define esse local como spawn de cada jogador e move de volta personagens que caírem abaixo da ilha. O projeto configura Atmosphere e Clouds com nomes exclusivos e preserva instâncias desconhecidas nos serviços e caminhos mapeados.
+O modelo estático contém a ilha, praça, portais, decoração, navio e ilhas de fundo. O `SpawnLocation` neutro fica no gramado ao lado da praça. O script de servidor define esse local como spawn dos jogadores. A recuperação de quedas ainda não funciona corretamente e permanece como pendência para uma etapa futura. O projeto configura Atmosphere e Clouds com nomes exclusivos e preserva instâncias desconhecidas nos serviços e caminhos mapeados.
+
+## E02 — Expansão visual
+
+A ilha principal tem aproximadamente 100 studs de diâmetro e a praça, 35 studs. A construção usa geometria estática sincronizável pelo Rojo; o gerador cria 763 BaseParts, incluindo caminhos, pavilhões reservados para Summon, loja, missões e rankings, além do cenário externo. O navio voador foi mantido sem remodelagem nesta etapa.
 
 ## Visualizar no Roblox Studio
 
