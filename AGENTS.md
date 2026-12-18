@@ -39,3 +39,13 @@ A aprovação da etapa autoriza salvar todas as melhorias aprovadas na experiên
 - Revise `git status` e `git diff`. Confira a branch e garanta que nenhum temporário, backup desnecessário ou dado sensível entre no commit.
 - Apresente os resultados dos testes, a versão salva na nuvem, a comparação local/remota, o estado do Team Create e do Git e eventuais limitações.
 - Aguarde aprovação expressa do usuário para commit e para push. A aprovação da etapa ou do salvamento na nuvem não autoriza essas operações.
+
+## Desenvolvimento colaborativo com Team Create
+
+- Lucas desenvolve sistemas de leilão diretamente no Roblox Studio compartilhado pelo Team Create, em paralelo ao desenvolvimento do hub pelo Codex.
+- Nunca sobrescreva nem exclua scripts, interfaces, RemoteEvents, módulos ou objetos criados por Lucas ou por outros colaboradores.
+- Antes de qualquer sincronização, inspecione o estado remoto e identifique as contribuições dos colaboradores. Preserve integralmente os sistemas de terceiros.
+- Limite alterações da etapa aos componentes do hub e aos efeitos visuais e sonoros. Não substitua integralmente o Workspace nem outros serviços sem preservar e reconciliar as alterações remotas.
+- Verifique conflitos entre Rojo e Team Create antes de sincronizar. Se houver conflito ou estado remoto não verificável, interrompa a sincronização e relate o diagnóstico.
+- Não mova arquivos de Lucas. Planeje a incorporação segura das contribuições locais e remotas ao GitHub e ao arquivo principal, preservando ambas as origens.
+- Não execute commit ou push sem autorização explícita.

@@ -26,8 +26,11 @@
           "$path": "src/portable/E021Client.client.luau"
         },
         "Client": {
-            "$path": "src/client",
-            "$ignoreUnknownInstances": true
+          "$className": "Folder",
+          "$ignoreUnknownInstances": true
+        },
+        "E04Atmosphere": {
+          "$path": "src/client/E04Atmosphere.client.luau"
         }
       }
     },

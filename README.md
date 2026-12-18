@@ -1,6 +1,6 @@
 # Anime Auction House
 
-O arquivo principal contém a [E02.2 aprovada](E02.2-relatorio.md). A versão 26 foi salva no Team Create da experiência privada em 17/12/2026. Nenhuma atualização jogável foi publicada. O salvamento local não sincroniza automaticamente com a nuvem. O projeto local fica em `D:\Projetos\Anime Auction House`. O [repositório](https://github.com/MiguelMendes11/anime-auction-house) mantém a branch `feat/hub`.
+O arquivo principal contém a E04 aprovada. A versão 44 foi salva no Team Create em 18/12/2026, sem publicação. O salvamento local não sincroniza automaticamente com a nuvem. O projeto local fica em `D:\Projetos\Anime Auction House`. O [repositório](https://github.com/MiguelMendes11/anime-auction-house) mantém a branch `feat/hub`.
 
 ## Reprodução do hub E02.2
 
@@ -24,12 +24,12 @@ Na branch `feat/hub`, conecte o Rojo com `rojo serve default.project.json` apena
 
 Os arquivos recentes do Studio podem apontar para caminhos antigos. Use o caminho da raiz para retomar o desenvolvimento.
 
-Hub de anime para Roblox, desenvolvido com Roblox Studio, Luau e Rojo. A E02.2 tem ilha principal de 128,26 × 125,45 studs, praça de 35 studs, cinco pontes e 2.163 BaseParts. O navio permanece preservado para a E03. A recuperação de quedas continua como pendência conhecida.
+Hub de anime para Roblox, desenvolvido com Roblox Studio, Luau e Rojo. A E02.2 expandiu a ilha principal para aproximadamente 128,26 × 125,45 studs, com praça de 35 studs e cinco pontes. A E03 integrou o navio Tsuruhime e validou a recuperação de quedas.
 
 ## Estrutura
 
 ```text
-src/                    Scripts e mapa histórico E02 fora da sincronização do cenário
+src/                    Fontes Luau de cliente e servidor, além do mapa histórico E02
 scene/                  Hub E02.1 e Baseplate exportados do Studio
 tools/generate_map.mjs  Gera o mapa estático E02 em RBXMX
 tools/generate_art_assets.mjs  Gera fontes originais OBJ/MTL para a E02.1
@@ -90,3 +90,13 @@ A Baseplate permanece na fonte histórica e é removida na build E02.2. A E03 pr
 ## E03 — Navio pirata
 
 A E03 foi integrada ao arquivo principal e salva no Team Create da experiência original (UniverseId `10789036688`, PlaceId `139898349955001`) como versão de edição 27. A experiência continua privada e não houve publicação; a PlaceVersion jogável permanece 23. Consulte [`E03-relatorio.md`](E03-relatorio.md) para validações, backup da versão remota anterior e limites do teste de colaboradores.
+
+## E04 — Animações, efeitos visuais e sonoros
+
+O script src/client/E04Atmosphere.client.luau corresponde a StarterPlayer.StarterPlayerScripts.E04Atmosphere no arquivo principal, no Rojo e na nuvem. Para gerar uma cópia de teste, execute `node tools/build_e04.mjs`. Consulte o [relatório da E04](E04-relatorio.md).
+
+## Roadmap
+
+- E04: animações, efeitos visuais e sonoros (integrada na versão 44).
+- E05: otimização e desempenho.
+- E06: validação multiplayer e finalização do hub.
