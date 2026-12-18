@@ -1,0 +1,22 @@
+{
+    "name": "Remotes",
+    "className": "Folder",
+    "children": [
+        {
+            "name": "AtualizarLeilao",
+            "className": "RemoteEvent"
+        },
+        {
+            "name": "DarLance",
+            "className": "RemoteEvent"
+        },
+        {
+            "name": "FinalizarLeilao",
+            "className": "RemoteEvent"
+        },
+        {
+            "name": "IniciarLeilao",
+            "className": "RemoteEvent"
+        }
+    ]
+}

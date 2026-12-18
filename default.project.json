@@ -19,6 +19,10 @@
         "$ignoreUnknownInstances": true
       }
     },
+    "StarterGui": {
+      "$ignoreUnknownInstances": true,
+      "$path": "src/startergui"
+    },
     "StarterPlayer": {
       "StarterPlayerScripts": {
         "$ignoreUnknownInstances": true,
