@@ -51,20 +51,20 @@
       "$properties": {
         "Ambient": [0.42, 0.4, 0.56],
         "OutdoorAmbient": [0.52, 0.58, 0.78],
-        "Brightness": 2,
-        "ClockTime": 17.1,
+        "Brightness": 2.25,
+        "ClockTime": 15.65,
         "EnvironmentDiffuseScale": 0.5,
         "EnvironmentSpecularScale": 0.3
       },
       "AAH_Atmosphere": {
         "$className": "Atmosphere",
         "$properties": {
-          "Density": 0.22,
+          "Density": 0.31,
           "Offset": 0.12,
           "Color": [0.82, 0.84, 0.96],
           "Decay": [0.58, 0.48, 0.62],
           "Glare": 0.06,
-          "Haze": 1.35
+          "Haze": 1.85
         }
       },
       "AAH_Bloom": {

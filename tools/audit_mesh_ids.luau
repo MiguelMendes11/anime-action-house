@@ -19,12 +19,22 @@ local client=Instance.new('LocalScript') client.Name='AuditClient' client.Source
 local folder=workspace:WaitForChild("Map"):WaitForChild("AnimeAuctionHouseHub"):WaitForChild("E02_1")
 local cp=game:GetService("ContentProvider")
 local stop=os.clock()+22
-repeat task.wait(.2) until #folder:GetChildren()>=16 or os.clock()>stop
+local sheet
+repeat
+ task.wait(.2)
+ local flow=workspace:FindFirstChild("E02_2")
+ local old=folder:FindFirstChild("AAH_SkyfallWaterfall")
+ sheet=flow and flow:FindFirstChild("Cascade",true)
+until (#folder:GetChildren()>=16 and old and (old.Transparency<1 or
+ (sheet and sheet:IsA("Beam") and sheet.Attachment0 and sheet.Attachment1))) or os.clock()>stop
 local t={count=0,loaded=0,failed={}}
 local parts,seen={},{}
 for _,p in folder:GetChildren() do
  local uri=p.MeshContent.Uri
- if uri and uri:match("^rbxassetid://%d+$") and p.Transparency<1 and p.LocalTransparencyModifier<1 then
+ -- The archived neon waterfall is hidden only when the new flow is present.
+ local replaced=p.Name=="AAH_SkyfallWaterfall" and p.Transparency==1 and sheet and sheet:IsA("Beam")
+   and sheet.Enabled and sheet.Attachment0 and sheet.Attachment1
+ if uri and uri:match("^rbxassetid://%d+$") and (replaced or (p.Transparency<1 and p.LocalTransparencyModifier<1)) then
   t.count+=1
   if not seen[uri] then seen[uri]=true table.insert(parts,p) end
  end

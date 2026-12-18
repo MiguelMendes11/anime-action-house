@@ -1,6 +1,14 @@
 # Anime Auction House
 
-O arquivo principal contém a E02.1. A validação com jogadores externos permanece pendente. O projeto local fica em `D:\Projetos\Anime Auction House`. O [repositório](https://github.com/MiguelMendes11/anime-auction-house) mantém a branch `feat/hub`.
+O arquivo principal contém a [E02.2 aprovada](E02.2-relatorio.md). A versão 26 foi salva no Team Create da experiência privada em 17/12/2026. Nenhuma atualização jogável foi publicada. O salvamento local não sincroniza automaticamente com a nuvem. O projeto local fica em `D:\Projetos\Anime Auction House`. O [repositório](https://github.com/MiguelMendes11/anime-auction-house) mantém a branch `feat/hub`.
+
+## Reprodução do hub E02.2
+
+Execute `node tools/build_e022.mjs` na raiz com Node e Rojo 7.8.0. O comando recria a base histórica em `build/E02.1.rbxlx` com a iluminação vigente e gera `build/E02.2.rbxlx`. Abra a segunda build para conferência. Preserve uma cópia do arquivo principal antes de promovê-la e feche o place antes de substituí-lo.
+
+O gerador transforma o terreno, os acessos e o navio da cena exportada. Os acabamentos estáticos ficam em `Workspace.E02_2`. As malhas persistentes continuam em `Workspace.Map.AnimeAuctionHouseHub.E02_1`. A cachoeira é gerada por `tools/waterfall.mjs`. O exportador OBJ e os reforços de galhos usam `tools/cherry_geometry.mjs`. Regenerar só os OBJ não monta a cena completa.
+
+Em Play solo, execute `tools/audit_hub_route.luau` via MCP no Client a partir do spawn. Aguarde o término sem controlar o personagem. O percurso passa pelas quatro ilhas e pelas cinco pontes.
 
 ## Desenvolvimento diário
 
@@ -16,7 +24,7 @@ Na branch `feat/hub`, conecte o Rojo com `rojo serve default.project.json` apena
 
 Os arquivos recentes do Studio podem apontar para caminhos antigos. Use o caminho da raiz para retomar o desenvolvimento.
 
-Hub de anime para Roblox, desenvolvido com Roblox Studio, Luau e Rojo. A E02 mantém um mapa estático de aproximadamente 100 studs, praça de 35 studs e 763 BaseParts. O navio permanece preservado para a E03. A recuperação de quedas continua como pendência conhecida.
+Hub de anime para Roblox, desenvolvido com Roblox Studio, Luau e Rojo. A E02.2 tem ilha principal de 128,26 × 125,45 studs, praça de 35 studs, cinco pontes e 2.163 BaseParts. O navio permanece preservado para a E03. A recuperação de quedas continua como pendência conhecida.
 
 ## Estrutura
 
@@ -71,10 +79,10 @@ O Studio descarta as referências temporárias ao gravar em disco. Os dados de r
 
 ## Sincronização
 
-Use rojo serve default.project.json com a cópia completa já aberta. O projeto padrão sincroniza os scripts e configurações de ambiente e preserva Workspace.Map, a Baseplate e os módulos de dados do place. Ele não gera um mapa sozinho. Ao mudar OBJ/MTL, atualize os assets e confira os IDs antes de gerar nova build. O gerador antigo tools/generate_map.mjs e o importador inicial tools/pack_hub.mjs são históricos.
+Use `rojo serve default.project.json` com a cópia completa já aberta. O projeto padrão sincroniza os scripts e configurações de ambiente e preserva Workspace.Map, Workspace.E02_2 e os módulos de dados do place. Ele não gera um mapa sozinho. Ao mudar OBJ/MTL, atualize os assets e confira os IDs antes de gerar nova build. O gerador antigo tools/generate_map.mjs e o importador inicial tools/pack_hub.mjs são históricos.
 
 ## Teste multiplayer
 
 Execute tools/audit_multiplayer.luau via MCP em Edit numa cópia de teste isolada. O teste lança dois clientes e compara a contagem de instâncias, vértices, cores, triângulos e a assinatura de posicionamento e geometria. O teste cobre a reconstrução por EditableMesh. Para a build atual, execute tools/audit_mesh_ids.luau em Edit em uma cópia isolada. Confira 16 instâncias, 13 carregamentos e nenhuma falha por cliente.
 
-A Baseplate, o navio e a estrutura de proteção de quedas foram preservados. A referência de spawn usa AnimeAuctionHouseHub. A recuperação de quedas continua pendente de validação específica.
+A Baseplate permanece na fonte histórica e é removida na build E02.2. O navio foi reposicionado como conjunto rígido. A referência de spawn usa AnimeAuctionHouseHub. A recuperação de quedas continua reservada à E02.3.
