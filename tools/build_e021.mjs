@@ -39,7 +39,16 @@ for (const file of models) {
   };
 }
 assert.equal(triangles, 20346);
-const config = 'e021-' + process.pid + '.tmp.project.json';
+// Resolve project paths relative to the temporary config under temp/.
+function relocate(node) {
+  if (node.$path) node.$path = '../' + node.$path;
+  for (const [key, child] of Object.entries(node)) {
+    if (!key.startsWith('$') && typeof child === 'object') relocate(child);
+  }
+}
+relocate(project.tree);
+fs.mkdirSync('temp', {recursive:true});
+const config = 'temp/e021-' + process.pid + '.tmp.project.json';
 const output = 'build/E02.1.rbxlx';
 fs.mkdirSync('build', {recursive: true});
 fs.writeFileSync(config, JSON.stringify(project), {flag:'wx'});

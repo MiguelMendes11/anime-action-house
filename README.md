@@ -85,4 +85,8 @@ Use `rojo serve default.project.json` com a cópia completa já aberta. O projet
 
 Execute tools/audit_multiplayer.luau via MCP em Edit numa cópia de teste isolada. O teste lança dois clientes e compara a contagem de instâncias, vértices, cores, triângulos e a assinatura de posicionamento e geometria. O teste cobre a reconstrução por EditableMesh. Para a build atual, execute tools/audit_mesh_ids.luau em Edit em uma cópia isolada. Confira 16 instâncias, 13 carregamentos e nenhuma falha por cliente.
 
-A Baseplate permanece na fonte histórica e é removida na build E02.2. O navio foi reposicionado como conjunto rígido. A referência de spawn usa AnimeAuctionHouseHub. A recuperação de quedas continua reservada à E02.3.
+A Baseplate permanece na fonte histórica e é removida na build E02.2. A E03 preserva o spawn e a recuperação de quedas, validados durante a travessia do navio.
+
+## E03 — Navio pirata
+
+A E03 foi integrada ao arquivo principal e salva no Team Create da experiência original (UniverseId `10789036688`, PlaceId `139898349955001`) como versão de edição 27. A experiência continua privada e não houve publicação; a PlaceVersion jogável permanece 23. Consulte [`E03-relatorio.md`](E03-relatorio.md) para validações, backup da versão remota anterior e limites do teste de colaboradores.

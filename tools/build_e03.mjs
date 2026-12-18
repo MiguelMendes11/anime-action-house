@@ -1,0 +1,21 @@
+import './build_e022.mjs';
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {skyship} from './skyship.mjs';
+
+const base=fs.readFileSync('build/E02.2.rbxlx','utf8');
+const mark=base.indexOf('name="Name">AAH_FloatingSkyship<');
+const start=base.indexOf('</Properties>',mark)+13;
+const end=base.indexOf('\n          </Item>',start);
+assert(mark>0 && end>start);
+assert.equal(base.slice(start,end).match(/name="Name">AAH_Skyship_/g).length,73);
+const gate=base.indexOf('name="Name">AAH_InvisibleGuard_01<');
+assert(gate>0 && gate<start);
+const boundary=base.indexOf('</Properties>',gate);
+const open=base.slice(gate,boundary).replace('name="CanCollide">true','name="CanCollide">false');
+assert(open.includes('name="CanCollide">false'));
+const xml=base.slice(0,gate)+open+base.slice(boundary,start)+'\n'+skyship()+base.slice(end);
+assert.equal(xml.match(/<Item /g).length,xml.match(/<\/Item>/g).length);
+assert.equal(xml.match(/<Item class="MeshPart"/g).length,16);
+assert(!xml.includes('name="Name">AAH_Skyship_'));
+fs.writeFileSync('build/E03.rbxlx',xml);
