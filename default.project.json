@@ -31,6 +31,9 @@
         },
         "E04Atmosphere": {
           "$path": "src/client/E04Atmosphere.client.luau"
+        },
+        "E041Art": {
+          "$path": "src/client/E041Gallery.client.luau"
         }
       }
     },

@@ -1,6 +1,8 @@
 # Anime Auction House
 
-O arquivo principal contém a E04 aprovada. A versão 44 foi salva no Team Create em 18/12/2026, sem publicação. O salvamento local não sincroniza automaticamente com a nuvem. O projeto local fica em `D:\Projetos\Anime Auction House`. O [repositório](https://github.com/MiguelMendes11/anime-auction-house) mantém a branch `feat/hub`.
+O arquivo principal `AnimeAuctionHouse.rbxlx` contém o hub da [E04.1 aprovada](E04.1-relatorio.md). A versão 81 foi salva no Team Create em 19/12/2026, sem publicação. O [repositório](https://github.com/MiguelMendes11/anime-auction-house) mantém a branch `feat/hub`.
+
+Abra o arquivo completo e use Play para ver as 25 malhas privadas de `ReplicatedStorage.E041Meshes`. Os IDs e transformações estão em `scene/e041-meshes.json`. O gerador original fica em `src/art/E041Art.client.luau`. O cliente persistente usa `src/client/E041Gallery.client.luau`. O Rojo sozinho não monta o mapa completo. Não conecte o Rojo ao Team Create nem sobrescreva o place com o arquivo local. A nuvem também contém os sistemas dos colaboradores.
 
 ## Reprodução do hub E02.2
 
@@ -98,5 +100,6 @@ O script src/client/E04Atmosphere.client.luau corresponde a StarterPlayer.Starte
 ## Roadmap
 
 - E04: animações, efeitos visuais e sonoros (integrada na versão 44).
+- E04.1 — Remodelagem artística e estrutural integrada na versão 81. Futuras melhorias artísticas terão etapas independentes.
 - E05: otimização e desempenho.
 - E06: validação multiplayer e finalização do hub.

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E04.1 • Revisão do jardim das carpas</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1560px;background:#11202a;color:#ffefd4;padding:3vw;font:16px/1.45 system-ui}h1,h2{font:normal clamp(25px,4vw,48px) Georgia;margin:8px 0 14px}small,figcaption{color:#ecc585}nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}button,select{background:#1b303d;border:1px solid #4e696e;color:inherit;font:inherit;padding:8px 14px;border-radius:8px}button[aria-pressed=true]{background:#ffe0ac;color:#132333}img{display:block;width:100%}figure{margin:0;position:relative}figcaption{padding:6px 0}#pair,#detail{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}#detail{grid-template-columns:repeat(auto-fit,minmax(min(390px,100%),1fr))}a{color:inherit;text-decoration:none}p{color:#c0d1ce}#compare{position:relative}#over{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}#bar{position:absolute;inset:0 auto 0 var(--x);width:2px;background:white}input{accent-color:#eabd70;width:100%;cursor:ew-resize}label{display:flex;justify-content:space-between}h2{font-size:26px;margin-top:26px}@media(max-width:760px){#pair{grid-template-columns:1fr}}
+</style>
+<small>ANIME AUCTION HOUSE &nbsp; / &nbsp; E04.1</small>
+<h1>Revisão do jardim das carpas</h1>
+<nav id="tabs"></nav>
+<select id="choice" aria-label="Escolher ângulo"></select>
+<p id="text"></p>
+<div id="compare" style="--x:50%"><img id="under" alt="Antes"><img id="over" alt="Depois"><div id="bar"></div></div>
+<label for="cut"><span>Antes</span><span>Depois</span></label>
+<input id="cut" type="range" min="0" max="100" value="50">
+<div id="pair"></div>
+<h2>Inspeção em Play</h2><p>Selecione uma imagem para abrir a captura em tamanho real.</p><div id="detail"></div>
+<script>
+const $=id=>document.getElementById(id)
+const rooms=['Fachada','Interior','Lateral','Sob o beiral','Vista superior']
+const pages=[
+ ['Nascimento',[[0,27,'Primeira visão'],[1,1,'Piso'],[0,0,'Mesmo enquadramento anterior']],[27,1,0],['Primeira visão','Piso','Direção anterior'],'O jogador nasce na mesma posição, agora voltado para as carpas. A primeira comparação mostra a mudança de orientação.'],
+ ['Gramas',[2,3,4,5,6].map((n,i)=>[n,n,['Jardim','Sul','Norte','Leste','Oeste'][i]]),[2,3,4,5,6],['Jardim','Sul','Norte','Leste','Oeste'],'Lâminas curvas, raízes sobre a malha do terreno e tonalidades graduais.'],
+ ...['Loja','Missões','Ranking','Invocação'].map((title,i)=>{
+ const n=7+5*i
+ return [title,[0,2,4].map(j=>[n+j,n+j,rooms[j]]),rooms.map((_,j)=>n+j),rooms,i<2?'Confira o apoio das vigas e os caibros sob o beiral.':'Confira a união entre as duas coberturas na vista lateral.']
+ })]
+function photo(src,caption){return '<a href="'+src+'"><figure><img loading="lazy" src="'+src+'" alt="'+caption+'"><figcaption>'+caption+'</figcaption></figure></a>'}
+pages.forEach(([title,pairs,ids,labels,note],i)=>{
+ const b=document.createElement('button');b.textContent=title
+ b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',x===b))
+ $('choice').innerHTML=pairs.map(p=>'<option>'+p[2]+'</option>').join('')
+ $('text').textContent=note
+ $('choice').onchange=()=>{
+ const [a,c]=pairs[$('choice').selectedIndex]
+ const left='original'+a+'.jpg',right='revisada'+c+'.jpg'
+ $('under').src=left;$('over').src=right
+ $('pair').innerHTML=photo(left,'Antes')+photo(right,'Depois')
+ }
+ $('choice').onchange()
+ $('detail').innerHTML=ids.map((id,j)=>photo('revisada'+id+'.jpg',labels[j])).join('')
+ }
+ $('tabs').append(b);if(i===0)b.click()
+})
+$('cut').oninput=e=>$('compare').style.setProperty('--x',e.target.value+'%')
+</script></html>
